@@ -1,24 +1,22 @@
-# Saraswati Mrp Marketplace
+# Saraswati Agency — Hardware & Building Materials Catalogue
 
-Implement exactly the screenshot and nothing else
+A web catalogue and admin CMS for **Saraswati Agency** (hardware, tools, adhesives, construction chemicals, and building materials).
 
-This project was built with [Lovable](https://lovable.dev).
+## Project Structure
 
-## Build with Lovable
+- `frontend/` — React 19, TypeScript, Vite, TanStack Router, Tailwind CSS v4, shadcn/ui
+- `backend/` — API & database layer (in progress)
+- `RATE LIST.pdf` — Source product rate list
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/6cee671d-c3f2-4139-adc1-cb00f2770d21).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## Local Development (Frontend)
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+cd frontend
+npm install
 npm run dev
 ```
+
+Other useful scripts (run inside `frontend/`):
+- `npm run build` — Production build
+- `npm run test` — Run Vitest tests
+- `npm run lint` — Run ESLint
