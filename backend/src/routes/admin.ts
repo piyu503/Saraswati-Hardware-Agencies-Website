@@ -314,10 +314,20 @@ adminRouter.delete('/price-types/:id', async (req, res) => {
 adminRouter.put('/settings', async (req, res) => {
   try {
     const supabase = getAdminClient();
-    const { name, tagline, logo, phone, whatsapp, email, address } = req.body;
+    const body = req.body || {};
     const { error } = await supabase
       .from('settings')
-      .upsert({ id: 1, name, tagline, logo, phone, whatsapp, email, address, updated_at: new Date().toISOString() });
+      .upsert({
+        id: 1,
+        name: body.name || 'Saraswati Agencies',
+        tagline: body.tagline || '',
+        logo: body.logo || '',
+        phone: body.phone || '',
+        whatsapp: body.whatsapp || '',
+        email: body.email || '',
+        address: body.address || '',
+        updated_at: new Date().toISOString(),
+      });
     if (error) throw error;
     await logActivity('Updated storefront settings');
     res.json({ ok: true });
