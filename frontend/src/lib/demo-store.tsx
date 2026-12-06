@@ -2,7 +2,7 @@ import { createContext, useContext, useState, useEffect, type ReactNode } from '
 import { toast } from 'sonner';
 import { makeDemoData, uid, type DemoData } from './catalogue';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:4000';
+const API_URL = import.meta.env.VITE_API_URL ?? (import.meta.env.DEV ? 'http://localhost:4000' : '');
 const TOKEN_KEY = 'saraswati-admin-token';
 
 interface Store {

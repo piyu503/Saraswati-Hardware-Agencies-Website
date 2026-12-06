@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import fs from 'node:fs';
 import path from 'node:path';
 import express from 'express';
 import cors from 'cors';
@@ -20,6 +21,14 @@ app.get('/api/health', (_req, res) => {
 
 app.use('/api/public', publicRouter);
 app.use('/api/admin', adminRouter);
+
+const frontendDist = path.resolve(process.cwd(), '../frontend/.output/public');
+if (fs.existsSync(frontendDist)) {
+  app.use(express.static(frontendDist));
+  app.get('*', (_req, res) => {
+    res.sendFile(path.join(frontendDist, 'index.html'));
+  });
+}
 
 async function start() {
   await initDb();
