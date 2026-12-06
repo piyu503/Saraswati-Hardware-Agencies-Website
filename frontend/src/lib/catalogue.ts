@@ -22,7 +22,7 @@ export const money = (n: number) => new Intl.NumberFormat('en-IN', { style: 'cur
 export const uid = () => crypto.randomUUID();
 export const isDemoLogin = (email: string, password: string) => email.trim().toLowerCase() === 'admin@demo.com' && password === 'admin123';
 export function availablePrices(variant: Variant, date = new Date().toISOString().slice(0, 10)) { return variant.prices.filter(p => !p.effective || p.effective <= date); }
-export function minimumPrice(product: Product, date?: string) { const prices = product.variants.filter(v => v.active).flatMap(v => availablePrices(v, date).map(p => p.amount)); return prices.length ? Math.min(...prices) : null; }
+export function minimumPrice(product: Product, date?: string) { const prices = product.variants.filter(v => v.active).flatMap(v => availablePrices(v, date).filter(p => p.typeId === 'mrp').map(p => p.amount)); return prices.length ? Math.min(...prices) : null; }
 export function publicProducts(data: DemoData) { return data.products.filter(p => p.active && p.published); }
 export function filterProducts(products: Product[], query: { q: string; brand: string; category: string; sort: string }) {
  return products.filter(p => p.name.toLowerCase().includes(query.q.toLowerCase()) && (!query.brand || p.brandId === query.brand) && (!query.category || p.categoryId === query.category)).sort((a,b) => query.sort === 'price-asc' ? (minimumPrice(a) ?? Infinity) - (minimumPrice(b) ?? Infinity) : query.sort === 'price-desc' ? (minimumPrice(b) ?? -Infinity) - (minimumPrice(a) ?? -Infinity) : a.name.localeCompare(b.name));

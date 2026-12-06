@@ -1,0 +1,12 @@
+# Saraswati Agency — Project & Deployment Requirements (Render)
+
+# Runtime
+node>=20.0.0
+npm>=10.0.0
+
+# Frontend (frontend/package.json)
+# Build Command: cd frontend && npm install && npm run build
+# Start / Publish: frontend/dist (Static Site) or cd frontend && npm run preview
+
+# Backend (backend/)
+# To be added once the backend API & database are implemented.
