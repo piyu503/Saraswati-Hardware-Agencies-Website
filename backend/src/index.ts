@@ -30,6 +30,9 @@ if (fs.existsSync(frontendPublic)) {
 if (fs.existsSync(frontendServer)) {
   const { default: nitroApp } = await import(frontendServer);
   app.all('*', async (req, res, next) => {
+    if (req.path.startsWith('/api') || req.path.startsWith('/images')) {
+      return next();
+    }
     try {
       const url = `${req.protocol}://${req.get('host')}${req.originalUrl}`;
       const webReq = new Request(url, {
