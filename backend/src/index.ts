@@ -28,7 +28,10 @@ if (fs.existsSync(frontendPublic)) {
   app.use(express.static(frontendPublic));
 }
 if (fs.existsSync(frontendServer)) {
+  const savedPort = process.env.PORT;
+  process.env.PORT = '4001';
   const { default: nitroApp } = await import(frontendServer);
+  process.env.PORT = savedPort;
   app.all('*', async (req, res, next) => {
     if (req.path.startsWith('/api') || req.path.startsWith('/images')) {
       return next();
