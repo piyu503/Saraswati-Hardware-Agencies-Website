@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import fs from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import express from 'express';
 import cors from 'cors';
 import { initDb } from './db.js';
@@ -30,21 +31,28 @@ if (fs.existsSync(frontendPublic)) {
 if (fs.existsSync(frontendServer)) {
   const savedPort = process.env.PORT;
   process.env.PORT = '4001';
-  const { default: nitroApp } = await import(frontendServer);
+  await import(pathToFileURL(frontendServer).href);
   process.env.PORT = savedPort;
+
   app.all('*', async (req, res, next) => {
     if (req.path.startsWith('/api') || req.path.startsWith('/images')) {
       return next();
     }
     try {
-      const url = `${req.protocol}://${req.get('host')}${req.originalUrl}`;
-      const webReq = new Request(url, {
+      const targetUrl = `http://127.0.0.1:4001${req.originalUrl}`;
+      const webRes = await fetch(targetUrl, {
         method: req.method,
-        headers: req.headers as HeadersInit,
+        headers: {
+          ...Object.fromEntries(
+            Object.entries(req.headers).filter(([, v]) => typeof v === 'string') as [string, string][]
+          ),
+          host: req.get('host') || 'localhost:4000',
+        },
       });
-      const webRes: Response = await nitroApp.fetch(webReq);
       res.status(webRes.status);
-      webRes.headers.forEach((v, k) => res.setHeader(k, v));
+      webRes.headers.forEach((v, k) => {
+        if (k.toLowerCase() !== 'transfer-encoding') res.setHeader(k, v);
+      });
       const buf = Buffer.from(await webRes.arrayBuffer());
       res.send(buf);
     } catch (err) {
