@@ -95,7 +95,7 @@ create table if not exists public.price_history (
 
 create table if not exists public.settings (
   id integer primary key default 1 check (id = 1),
-  name text not null default 'Saraswati Agency',
+  name text not null default 'Saraswati Agencies',
   tagline text not null default 'Hardware. Materials. Possibilities.',
   logo text not null default '',
   phone text not null default '',
