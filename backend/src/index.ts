@@ -22,11 +22,28 @@ app.get('/api/health', (_req, res) => {
 app.use('/api/public', publicRouter);
 app.use('/api/admin', adminRouter);
 
-const frontendDist = path.resolve(process.cwd(), '../frontend/.output/public');
-if (fs.existsSync(frontendDist)) {
-  app.use(express.static(frontendDist));
-  app.get('*', (_req, res) => {
-    res.sendFile(path.join(frontendDist, 'index.html'));
+const frontendPublic = path.resolve(process.cwd(), '../frontend/.output/public');
+const frontendServer = path.resolve(process.cwd(), '../frontend/.output/server/index.mjs');
+if (fs.existsSync(frontendPublic)) {
+  app.use(express.static(frontendPublic));
+}
+if (fs.existsSync(frontendServer)) {
+  const { default: nitroApp } = await import(frontendServer);
+  app.all('*', async (req, res, next) => {
+    try {
+      const url = `${req.protocol}://${req.get('host')}${req.originalUrl}`;
+      const webReq = new Request(url, {
+        method: req.method,
+        headers: req.headers as HeadersInit,
+      });
+      const webRes: Response = await nitroApp.fetch(webReq);
+      res.status(webRes.status);
+      webRes.headers.forEach((v, k) => res.setHeader(k, v));
+      const buf = Buffer.from(await webRes.arrayBuffer());
+      res.send(buf);
+    } catch (err) {
+      next(err);
+    }
   });
 }
 
