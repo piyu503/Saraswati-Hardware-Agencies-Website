@@ -122,7 +122,8 @@ async function main() {
           const inflated = zlib.inflateSync(raw);
           const cs = obj.dict.get(PDFName.of('ColorSpace'))?.toString() || '';
           const channels = cs.includes('Gray') ? 1 : cs.includes('CMYK') ? 4 : 3;
-          if (channels === 1 || channels === 3) {
+          // Skip 1-channel grayscale SMask/alpha silhouettes
+          if (channels === 3) {
             if (inflated.length >= width * height * channels) {
               fileName += '.png';
               const png = buildPng(width, height, inflated.subarray(0, width * height * channels), channels);

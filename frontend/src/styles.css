@@ -197,7 +197,7 @@
 .brand-lockup strong {display:block;font-family:var(--font-heading);font-size:20px;letter-spacing:-.035em;font-weight:800;}
 .brand-lockup small {font-size:8px;letter-spacing:.13em;display:block;margin-top:4px;color:var(--muted-foreground);}
 .desktop-nav {display:flex;align-items:center;gap:25px;height:100%;font-size:12px;font-weight:600;}
-.desktop-nav a {height:100%;display:flex;align-items:center;position:relative;color:var(--muted-foreground);}
+.desktop-nav a {height:100%;display:flex;align-items:center;position:relative;color:var(--muted-foreground);font-size:15px;}
 .desktop-nav a.active,.desktop-nav a:hover {color:var(--primary);}
 .desktop-nav a.active:after {content:'';height:3px;background:var(--action);position:absolute;bottom:20px;left:0;right:0;border-radius:4px;}
 .header-enquiry {font-size:12px;}
